@@ -129,9 +129,12 @@ describe("retention screens", () => {
     expect(screen.getAllByRole("listitem")).toHaveLength(24);
   });
 
-  it("album: after 14:00 the morning window of today is no longer winnable, and the calendar folds on 25 December", () => {
+  it("album: from 17:00 the morning window of today is no longer winnable, and the calendar folds on 25 December", () => {
     recordSession(new Date(2026, 11, 5, 20), undefined, () => 0);
-    const { unmount } = render(<StickerAlbum onBack={() => {}} now={new Date(2026, 11, 5, 15)} />);
+    const afternoon = render(<StickerAlbum onBack={() => {}} now={new Date(2026, 11, 5, 15)} />);
+    expect(screen.getByLabelText("5 décembre, matin : à ouvrir")).toBeInTheDocument(); // 15:00 is still the morning slot
+    afternoon.unmount();
+    const { unmount } = render(<StickerAlbum onBack={() => {}} now={new Date(2026, 11, 5, 17)} />);
     expect(screen.getByLabelText("5 décembre, matin : fermé")).toBeInTheDocument();
     unmount();
     render(<StickerAlbum onBack={() => {}} now={new Date(2026, 11, 28)} />);

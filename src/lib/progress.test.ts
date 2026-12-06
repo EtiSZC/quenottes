@@ -36,9 +36,13 @@ const at = (day: number, hour: number) => new Date(2026, 9, day, hour, 0);
 describe("progress", () => {
   beforeEach(() => localStorage.clear());
 
-  it("splits the day into morning (before 2 pm) and evening", () => {
+  it("splits the day into morning (before 5 pm) and evening (from 5 pm)", () => {
+    expect(slotOf(at(7, 0))).toBe("morning");
     expect(slotOf(at(7, 7))).toBe("morning");
     expect(slotOf(at(7, 13))).toBe("morning");
+    expect(slotOf(at(7, 14))).toBe("morning"); // used to be the evening slot
+    expect(slotOf(new Date(2026, 9, 7, 16, 59))).toBe("morning");
+    expect(slotOf(at(7, 17))).toBe("evening");
     expect(slotOf(at(7, 19))).toBe("evening");
   });
 
