@@ -480,7 +480,9 @@ export function albumPages(stored: string[], now = new Date()): AlbumPage[] {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 export const toDay = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-export const slotOf = (d: Date): Slot => (d.getHours() < 14 ? "morning" : "evening");
+/** From this hour (local time) a brushing counts as the evening one; before, as the morning one. */
+export const EVENING_FROM_HOUR = 17;
+export const slotOf = (d: Date): Slot => (d.getHours() < EVENING_FROM_HOUR ? "morning" : "evening");
 
 function addDays(d: Date, n: number): Date {
   const copy = new Date(d.getFullYear(), d.getMonth(), d.getDate());

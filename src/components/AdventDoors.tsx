@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { adventWindowKey, dayLabel, type AlbumPage, type Slot } from "@/lib/progress";
+import { EVENING_FROM_HOUR, adventWindowKey, dayLabel, type AlbumPage, type Slot } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
 type WindowState = "won" | "today" | "past" | "future";
@@ -10,7 +10,7 @@ const SLOT_WORD: Record<Slot, string> = { morning: "matin", evening: "soir" };
 /**
  * State of one window on `now`: won, still to win today, a day that has gone by (a calm, empty
  * window: no lock, no reproach) or a day to come (locked). The morning window of today stops being
- * winnable at 14:00, when the brushing becomes an evening one.
+ * winnable at 17:00 (`EVENING_FROM_HOUR`), when the brushing becomes an evening one.
  */
 function stateOf(page: AlbumPage, day: number, slot: Slot, now: Date): WindowState {
   if (page.windows[adventWindowKey(day, slot)]) return "won";
@@ -19,7 +19,7 @@ function stateOf(page: AlbumPage, day: number, slot: Slot, now: Date): WindowSta
   if (now.getMonth() < 11) return "future";
   if (now.getMonth() > 11 || day < now.getDate()) return "past";
   if (day > now.getDate()) return "future";
-  return slot === "morning" && now.getHours() >= 14 ? "past" : "today";
+  return slot === "morning" && now.getHours() >= EVENING_FROM_HOUR ? "past" : "today";
 }
 
 const WINDOW = {
